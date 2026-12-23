@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Finanças</title>
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111211" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Finanças">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav class="mes">
+    <button id="anterior" aria-label="Mês anterior">‹</button>
+    <h1 id="mes"></h1>
+    <button id="proximo" aria-label="Próximo mês">›</button>
+  </nav>
+
+  <section class="resumo">
+    <small>Saldo do mês</small>
+    <strong id="saldo"></strong>
+    <div>
+      <span>Entradas <b id="entradas" class="pos"></b></span>
+      <span>Saídas <b id="saidas"></b></span>
+    </div>
+    <p id="guardado"></p>
+    <p id="acumulado"></p>
+  </section>
+
+  <button id="extrato" class="principal">Importar extrato (PDF)</button>
+  <input id="pdf" type="file" accept=".pdf,application/pdf" multiple hidden>
+
+  <section id="blocoCategorias">
+    <h2>Gastos por categoria</h2>
+    <ul id="categorias"></ul>
+  </section>
+
+  <section>
+    <h2>Lançamentos</h2>
+    <p id="vazio">Nada por aqui neste mês.<br>Toque em + para começar.</p>
+    <ul id="lista"></ul>
+  </section>
+
+  <footer>
+    <button id="exportar">Salvar backup</button>
+    <button id="importar">Restaurar backup</button>
+    <input id="arquivo" type="file" accept=".json,application/json" hidden>
+    <p>Seus dados ficam só neste aparelho.</p>
+  </footer>
+</main>
+
+<button id="novo" aria-label="Novo lançamento">+</button>
+
+<dialog id="dialogo">
+  <form id="form" novalidate>
+    <div class="tipo">
+      <label><input type="radio" name="tipo" value="saida" checked><span>Saída</span></label>
+      <label><input type="radio" name="tipo" value="entrada"><span>Entrada</span></label>
+      <label><input type="radio" name="tipo" value="mov"><span>Transferência</span></label>
+    </div>
+    <input id="valor" inputmode="numeric" autocomplete="off" aria-label="Valor">
+    <label class="campo">Categoria <select id="categoria"></select></label>
+    <label class="campo">Descrição <input id="descricao" maxlength="60" placeholder="Opcional"></label>
+    <label class="campo">Data <input id="data" type="date" required></label>
+    <p id="erro" role="alert"></p>
+    <button class="principal">Salvar</button>
+    <div class="acoes">
+      <button type="button" id="cancelar">Cancelar</button>
+      <button type="button" id="excluir">Excluir</button>
+    </div>
+  </form>
+</dialog>
+<script src="extrato.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
